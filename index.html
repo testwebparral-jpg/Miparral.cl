@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Explora las categorías y comercios locales de Parral sobre el mapa."
+    />
+    <meta name="theme-color" content="#f6f7f2" />
+    <title>MiParral.cl</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main id="app">
+      <div class="full-map" id="full-map" role="application" aria-label="Mapa de comercios de Parral"></div>
+      <aside class="map-category-filter" id="map-category-filter" aria-label="Locales por categoría en el mapa" hidden></aside>
+      <header class="topbar" id="topbar" aria-label="Navegación principal">
+        <div class="map-label city-info" aria-label="Info actual de Parral">
+          <div class="city-info-content">
+            <div class="city-info-item">
+              <span class="city-info-label">FECHA Y HORA</span>
+              <time class="city-info-value" id="parral-date-time">Cargando…</time>
+            </div>
+            <div class="city-info-item">
+              <span class="city-info-label">CLIMA</span>
+              <span class="city-info-value"><span id="weather-icon" aria-hidden="true">☁</span><strong id="weather-value">Cargando…</strong></span>
+            </div>
+            <div class="city-info-item">
+              <span class="city-info-label">CÓDIGO POSTAL</span>
+              <strong class="city-info-value">3630000</strong>
+            </div>
+            <div class="city-info-item topbar-session-user" id="topbar-session-user" hidden>
+              <span class="city-info-label">SESIÓN</span>
+              <strong class="city-info-value" id="topbar-session-name"></strong>
+            </div>
+          </div>
+        </div>
+        <a class="brand" href="#" aria-label="Ciudad, inicio">
+          <img class="brand-logo" src="/logo.png" alt="MiParral.cl" />
+        </a>
+        <div class="topbar-center">
+          <form class="search-form" id="search-form" role="search">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="search-input" type="search" placeholder="Busca una categoría o un local" autocomplete="off" aria-autocomplete="list" aria-controls="search-suggestions" aria-expanded="false" />
+            <button type="submit" aria-label="Buscar">↵</button>
+            <div class="search-suggestions" id="search-suggestions" role="listbox" aria-label="Resultados de búsqueda" hidden></div>
+          </form>
+        </div>
+        <nav class="top-actions" aria-label="Acceso al portal">
+          <button class="login-button" type="button" data-action="login" aria-label="Ingresar a la plataforma" title="Acceso para administradores y clientes">Ingresar <span aria-hidden="true">↗</span></button>
+        </nav>
+      </header>
+
+      <section class="motion-media-stage" id="motion-media-stage" aria-label="Espacio para contenido animado de Parral">
+        <div class="motion-media-slot" id="motion-media-slot" data-has-media="false">
+          <span class="motion-media-eyebrow">PARRAL EN MOVIMIENTO</span>
+          <strong class="motion-media-placeholder">Contenido dinámico administrado desde el panel</strong>
+          <div class="motion-media-grid" id="motion-media-grid" aria-live="polite" hidden></div>
+        </div>
+      </section>
+
+      <aside class="explore-panel" id="explore-panel" aria-live="polite" hidden></aside>
+
+      <div class="bottom-docks" id="bottom-docks">
+        <section class="featured-dock" id="featured-dock" aria-label="Selección especial">
+          <div class="dock-carousel-controls" aria-label="Controles de selección especial">
+            <button type="button" class="carousel-arrow dock-carousel-arrow" data-featured-scroll="left" aria-label="Ver publicaciones anteriores">←</button>
+            <button type="button" class="carousel-arrow dock-carousel-arrow" data-featured-scroll="right" aria-label="Ver más publicaciones">→</button>
+          </div>
+          <div class="featured-dock-body">
+            <div class="featured-carousel" id="featured-carousel" tabindex="0" aria-label="Carrusel de selección especial"></div>
+          </div>
+        </section>
+
+        <section class="category-dock" id="category-dock" aria-label="Explorar categorías">
+          <div class="dock-carousel-controls" aria-label="Controles de categorías">
+            <button type="button" class="carousel-arrow dock-carousel-arrow" data-scroll="left" aria-label="Desplazar categorías a la izquierda">←</button>
+            <button type="button" class="carousel-arrow dock-carousel-arrow" data-scroll="right" aria-label="Desplazar categorías a la derecha">→</button>
+          </div>
+          <div class="category-dock-body">
+            <div class="category-carousel" id="category-carousel" aria-label="Categorías de comercios"></div>
+          </div>
+        </section>
+
+        <section class="local-pride-ticker" aria-label="Mensaje de Parral">
+          <div class="local-pride-ticker-track" aria-hidden="true">
+            <div class="local-pride-ticker-group">
+              <span>Aquí se vive el orgullo de ser Parralino - Encuentra todo lo que necesitas en este lugar</span>
+              <span>Aquí se vive el orgullo de ser Parralino - Encuentra todo lo que necesitas en este lugar</span>
+              <span>Aquí se vive el orgullo de ser Parralino - Encuentra todo lo que necesitas en este lugar</span>
+              <span>Aquí se vive el orgullo de ser Parralino - Encuentra todo lo que necesitas en este lugar</span>
+            </div>
+            <div class="local-pride-ticker-group">
+              <span>Aquí se vive el orgullo de ser Parralino - Encuentra todo lo que necesitas en este lugar</span>
+              <span>Aquí se vive el orgullo de ser Parralino - Encuentra todo lo que necesitas en este lugar</span>
+              <span>Aquí se vive el orgullo de ser Parralino - Encuentra todo lo que necesitas en este lugar</span>
+              <span>Aquí se vive el orgullo de ser Parralino - Encuentra todo lo que necesitas en este lugar</span>
+            </div>
+          </div>
+          <span class="local-pride-ticker-accessible">Aquí se vive el orgullo de ser Parralino - Encuentra todo lo que necesitas en este lugar</span>
+        </section>
+
+        <section class="news-dock" id="news-dock" aria-label="Noticias municipales">
+          <p class="visually-hidden" id="news-status" aria-live="polite">Cargando noticias oficiales…</p>
+          <div class="dock-carousel-controls" aria-label="Controles de noticias">
+            <button type="button" class="carousel-arrow dock-carousel-arrow" data-news-scroll="left" aria-label="Ver noticias anteriores">←</button>
+            <button type="button" class="carousel-arrow dock-carousel-arrow" data-news-scroll="right" aria-label="Ver más noticias">→</button>
+          </div>
+          <div class="news-dock-body">
+            <div class="news-carousel" id="news-carousel" tabindex="0" aria-label="Carrusel de noticias oficiales" aria-live="polite" aria-busy="true">
+              <p class="news-empty-state">Cargando noticias oficiales…</p>
+            </div>
+          </div>
+        </section>
+      </div>
+      <button class="all-docks-toggle" type="button" data-action="toggle-all-docks" aria-controls="topbar motion-media-stage explore-panel bottom-docks portal-mascot map-category-filter" aria-expanded="true">
+        <span aria-hidden="true">⌄</span><span class="all-docks-toggle-label">Ocultar contenido</span>
+      </button>
+
+      <dialog class="site-popup-dialog" id="site-popup-dialog" aria-label="Eventos destacados">
+        <button class="site-popup-close" type="button" data-site-popup-close aria-label="Cerrar popup">×</button>
+        <div class="site-popup-content" id="site-popup-content"></div>
+      </dialog>
+      <dialog class="account-dialog" id="account-dialog" aria-labelledby="dialog-title">
+        <div class="dialog-content" id="dialog-content"></div>
+      </dialog>
+      <dialog class="story-viewer-dialog" id="story-viewer-dialog" aria-label="Historias del local">
+        <div class="story-viewer-content" id="story-viewer-content"></div>
+      </dialog>
+      <dialog class="news-dialog" id="news-dialog" aria-label="Noticia municipal">
+        <div class="news-dialog-content" id="news-dialog-content"></div>
+      </dialog>
+      <dialog class="terms-dialog" id="terms-dialog" aria-labelledby="terms-dialog-title">
+        <div class="terms-dialog-content">
+          <button class="terms-dialog-close" type="button" data-action="close-terms" aria-label="Cerrar términos y condiciones">×</button>
+          <article class="terms-dialog-copy">
+            <h2 id="terms-dialog-title">Términos y condiciones de uso</h2>
+            <h3>MiParral.cl – Directorio Comercial de Parral</h3>
+
+            <section>
+              <h4>1. Naturaleza y propósito de la plataforma</h4>
+              <p>MiParral.cl es una plataforma digital creada por parralinos, cuyo objetivo es centralizar y facilitar el acceso al comercio, empresas, emprendimientos y servicios de la comuna de Parral.</p>
+              <p>Su finalidad es conectar a comerciantes, emprendedores, empresas y usuarios mediante un directorio comercial digital, facilitando la búsqueda y difusión de establecimientos y servicios locales.</p>
+              <p>MiParral.cl no constituye una red social, aunque incorpora algunas funcionalidades de interacción y difusión comercial, tales como historias, valoraciones y comentarios.</p>
+            </section>
+            <section>
+              <h4>2. Responsabilidad sobre las publicaciones</h4>
+              <p>Cada cliente es responsable de la información y el contenido que incorpora en su ficha comercial, incluyendo:</p>
+              <ul>
+                <li>Nombre y descripción del establecimiento.</li>
+                <li>Productos y servicios ofrecidos.</li>
+                <li>Precios publicados.</li>
+                <li>Fotografías y material audiovisual.</li>
+                <li>Información de contacto.</li>
+                <li>Direcciones y ubicaciones geográficas.</li>
+                <li>Sucursales y establecimientos asociados.</li>
+              </ul>
+              <p>MiParral.cl no se responsabiliza por la veracidad, exactitud o actualización de la información proporcionada por los clientes. La responsabilidad sobre cada publicación corresponde a quien la crea, edita o administra.</p>
+            </section>
+            <section>
+              <h4>3. Contenido prohibido y cuentas falsas</h4>
+              <p>Los clientes deberán publicar información legítima y relacionada con sus establecimientos comerciales.</p>
+              <p>MiParral.cl no se hace responsable por publicaciones falsas, engañosas, ilegales o realizadas mediante cuentas falsas por parte de terceros.</p>
+              <p>La plataforma se reserva el derecho de moderar, restringir, suspender o eliminar publicaciones y cuentas que incumplan las presentes condiciones.</p>
+            </section>
+            <section>
+              <h4>4. Fotografías, imágenes y derechos de autor</h4>
+              <p>Las fotografías, imágenes y material audiovisual incorporados a las fichas comerciales deberán ser de autoría propia del cliente o contar con las autorizaciones y derechos necesarios para su utilización.</p>
+              <p>El cliente será responsable de garantizar que el material publicado no infrinja derechos de autor, propiedad intelectual ni derechos de terceros.</p>
+              <p>MiParral.cl no se responsabiliza por imágenes pertenecientes a otros establecimientos comerciales, marcas, empresas o personas que sean utilizadas sin autorización por quienes administran las publicaciones.</p>
+            </section>
+            <section>
+              <h4>5. Planes, precios y contratación</h4>
+              <p>Los precios de los servicios y planes serán los informados al momento de la contratación o registro.</p>
+              <p>Cada plan tendrá las características, prestaciones y condiciones correspondientes a lo contratado.</p>
+              <p>Los planes podrán cancelarse o renovarse de acuerdo con las necesidades del cliente.</p>
+              <p>No existe un límite general de publicaciones por cliente. Por ejemplo, un comerciante que tenga cinco sucursales podrá publicar todas o algunas de ellas, siempre que las condiciones del plan contratado lo permitan.</p>
+            </section>
+            <section>
+              <h4>6. Publicaciones y activación del servicio</h4>
+              <p>Toda publicación estará sujeta a una revisión administrativa previa.</p>
+              <p>Una vez confirmado el pago y realizada la revisión correspondiente, las publicaciones que cumplan las condiciones del servicio serán habilitadas.</p>
+              <p>MiParral.cl no contempla mantener publicaciones sin activar arbitrariamente cuando el cliente haya cumplido con los requisitos establecidos y efectuado el pago correspondiente.</p>
+            </section>
+            <section>
+              <h4>7. Valoraciones y comentarios</h4>
+              <p>Las valoraciones y comentarios representan opiniones personales de los usuarios y no necesariamente reflejan la calidad, identidad o esencia del establecimiento comercial.</p>
+              <p>Los comentarios y valoraciones estarán disponibles para usuarios que cuenten con un registro en MiParral.cl.</p>
+              <p>Los comentarios ofensivos, inapropiados o que incumplan las condiciones de uso podrán ser eliminados por:</p>
+              <ul>
+                <li>El administrador de MiParral.cl.</li>
+                <li>El propietario del establecimiento comercial, siempre que cuente con una cuenta previamente registrada y autorizada para administrar su ficha.</li>
+              </ul>
+              <p>La administración se reserva el derecho de moderar los espacios de interacción de la plataforma.</p>
+            </section>
+            <section>
+              <h4>8. Ubicación geográfica y mapas</h4>
+              <p>Los puntos de referencia y ubicaciones geográficas incorporados en cada ficha comercial son responsabilidad de quien edita, administra o implementa la información del establecimiento.</p>
+              <p>El cliente deberá verificar que la ubicación indicada corresponda efectivamente a su local comercial.</p>
+              <p>MiParral.cl no será responsable por errores de ubicación derivados de información ingresada incorrectamente por el cliente.</p>
+            </section>
+            <section>
+              <h4>9. Historias y funcionalidades temporales</h4>
+              <p>MiParral.cl incorpora historias como herramienta de difusión comercial.</p>
+              <p>Esta funcionalidad estará disponible exclusivamente para usuarios propietarios de locales comerciales que se encuentren previamente registrados y habilitados en la plataforma.</p>
+              <p>Las historias tendrán las siguientes condiciones:</p>
+              <ul>
+                <li>Cada historia tendrá una duración de 24 horas.</li>
+                <li>Cumplido ese período, será eliminada automáticamente.</li>
+                <li>No existirá un historial público ni un registro histórico de las historias publicadas.</li>
+                <li>Las historias son funcionalidades temporales destinadas a facilitar la difusión de novedades, promociones y actividades comerciales.</li>
+              </ul>
+            </section>
+            <section>
+              <h4>10. Suspensión de cuentas</h4>
+              <p>MiParral.cl podrá suspender o restringir las cuentas de clientes que incumplan las condiciones establecidas en estos términos de uso.</p>
+              <p>Antes de proceder con una suspensión por incumplimiento, la administración notificará al cliente mediante una advertencia enviada al correo electrónico o al número telefónico registrado en la plataforma.</p>
+              <p>La notificación tendrá como finalidad informar la situación detectada y permitir que el cliente tome conocimiento y, cuando corresponda, pueda corregir el incumplimiento.</p>
+              <p>En situaciones que representen un riesgo grave para la plataforma, sus usuarios o terceros, MiParral.cl podrá adoptar medidas preventivas inmediatas, sin perjuicio de la comunicación correspondiente.</p>
+            </section>
+            <section>
+              <h4>11. Reembolsos y devoluciones</h4>
+              <p>MiParral.cl contempla la posibilidad de realizar reembolsos bajo las siguientes condiciones:</p>
+              <ul>
+                <li>El cliente podrá solicitar la devolución del dinero cuando la publicación contratada todavía no haya sido publicada ni habilitada en la plataforma.</li>
+                <li>Una vez publicada y habilitada la ficha comercial, no se contempla la devolución del importe correspondiente al servicio contratado, sin perjuicio de los derechos establecidos en la legislación vigente.</li>
+                <li>Las suspensiones o eliminaciones derivadas de infracciones graves a los términos y condiciones no darán derecho a reembolso de los pagos efectuados, sin perjuicio de los derechos irrenunciables que reconoce la legislación chilena.</li>
+              </ul>
+            </section>
+            <section>
+              <h4>12. Renovación y vencimiento de planes</h4>
+              <p>Los planes no tendrán renovación automática.</p>
+              <p>Toda renovación deberá ser solicitada expresamente por el cliente y el pago se realizará a través de los medios habilitados en el sitio web.</p>
+              <p>La publicación permanecerá activa hasta su fecha de vencimiento.</p>
+              <p>Si el plan no se encuentra renovado, la publicación será desactivada al día siguiente de su vencimiento.</p>
+              <p>En caso de vencimiento y falta de renovación:</p>
+              <ul>
+                <li>La ficha comercial dejará de estar visible públicamente.</li>
+                <li>La información permanecerá almacenada en la plataforma.</li>
+                <li>La ficha podrá volver a habilitarse cuando el cliente solicite la renovación y efectúe el pago correspondiente, sujeto a las condiciones administrativas vigentes.</li>
+              </ul>
+            </section>
+            <section>
+              <h4>13. Mantenciones y mejoras técnicas</h4>
+              <p>MiParral.cl podrá realizar mantenciones, actualizaciones y mejoras técnicas destinadas a optimizar el funcionamiento, seguridad y rendimiento de la plataforma.</p>
+              <p>Cuando estas actividades impliquen interrupciones programadas del servicio, se informará oportunamente al correo electrónico registrado por el cliente.</p>
+            </section>
+            <section>
+              <h4>14. Datos personales y privacidad</h4>
+              <p>Los clientes serán responsables de la información y los datos personales que decidan incorporar voluntariamente en sus publicaciones comerciales.</p>
+              <p>MiParral.cl no se responsabiliza por la publicación de datos personales realizada por los propios clientes en sus fichas comerciales.</p>
+              <p>El tratamiento de los datos personales recopilados directamente por MiParral.cl deberá regirse por su correspondiente Política de Privacidad y por la legislación chilena vigente.</p>
+            </section>
+            <section>
+              <h4>15. Desactivación y eliminación de fichas comerciales</h4>
+              <p><strong>A. Desactivación por vencimiento del plan</strong></p>
+              <p>Cuando el plan contratado llegue a su fecha de vencimiento y no haya sido renovado:</p>
+              <ul>
+                <li>La ficha comercial será desactivada.</li>
+                <li>Dejará de estar visible públicamente.</li>
+                <li>La información permanecerá almacenada en la plataforma.</li>
+                <li>Podrá ser reactivada una vez que el cliente solicite y pague la renovación correspondiente.</li>
+              </ul>
+              <p><strong>B. Eliminación por incumplimiento grave</strong></p>
+              <p>MiParral.cl podrá eliminar publicaciones, imágenes, historias, comentarios o fichas comerciales que contengan material que infrinja gravemente las condiciones de uso.</p>
+              <p>Se consideran motivos de eliminación, entre otros:</p>
+              <ul>
+                <li>Contenido ofensivo o de odio.</li>
+                <li>Desnudos o contenido sexual explícito.</li>
+                <li>Material que promueva la violencia o discriminación.</li>
+                <li>Contenido ilegal.</li>
+                <li>Material que atente contra la dignidad o los derechos de terceros.</li>
+                <li>Publicaciones que representen un riesgo para los usuarios o la comunidad.</li>
+                <li>Suplantación de identidad o utilización fraudulenta de la plataforma.</li>
+              </ul>
+              <p>La administración podrá determinar la eliminación del contenido o de la ficha comercial completa, dependiendo de la gravedad y naturaleza del incumplimiento.</p>
+              <p>En casos de infracciones graves, la eliminación podrá realizarse sin previo aviso cuando la gravedad de la situación lo justifique, sin perjuicio de las comunicaciones posteriores que correspondan.</p>
+              <p>Las eliminaciones o suspensiones derivadas de infracciones graves no darán derecho a reembolso, respetando siempre las disposiciones legales aplicables.</p>
+            </section>
+            <section>
+              <h4>16. Solicitudes especiales y desarrollos personalizados</h4>
+              <p>MiParral.cl está abierto a recibir propuestas, sugerencias y requerimientos de sus clientes.</p>
+              <p>Si un cliente necesita una funcionalidad, modificación o herramienta que actualmente no esté disponible en la plataforma, podrá solicitarla directamente al equipo de MiParral.cl.</p>
+              <p>Cada requerimiento será evaluado técnicamente y los desarrollos adicionales serán previamente cotizados, requiriendo la aprobación del cliente antes de su ejecución.</p>
+              <p><strong>Canal de contacto: +56 9 8894 8883.</strong></p>
+            </section>
+            <section>
+              <h4>17. Equipo de soporte y atención al cliente</h4>
+              <p>MiParral.cl cuenta con un equipo de trabajo orientado a entregar atención integral a sus clientes, contemplando las siguientes áreas:</p>
+              <ul>
+                <li>Soporte técnico.</li>
+                <li>Desarrollo y mejoras de la plataforma.</li>
+                <li>Asesoría comercial y ventas.</li>
+                <li>Atención de clientes.</li>
+                <li>Postventa y seguimiento.</li>
+              </ul>
+              <p>Nuestro objetivo es proporcionar un servicio de calidad, con disponibilidad de atención y soporte 24/7, buscando entregar soluciones oportunas y acompañamiento a nuestros clientes.</p>
+            </section>
+            <section>
+              <h4>18. Aceptación de los términos y condiciones</h4>
+              <p>El registro, contratación y utilización de los servicios de MiParral.cl implican que el usuario declara haber leído y comprendido los presentes términos y condiciones.</p>
+              <p>Al contratar un plan o utilizar las funcionalidades disponibles, el cliente acepta las condiciones aquí establecidas, sin perjuicio de los derechos que le reconoce la legislación chilena vigente.</p>
+            </section>
+
+            <p class="terms-dialog-signoff"><strong>MiParral.cl – El directorio comercial de Parral.</strong></p>
+            <p>Contacto: +56 9 8894 8883<br />Sitio web: <a href="https://miparral.cl" target="_blank" rel="noopener noreferrer">https://miparral.cl</a></p>
+          </article>
+        </div>
+      </dialog>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+    <footer class="site-footer">
+      <button class="site-footer-info" type="button" aria-haspopup="dialog" aria-controls="terms-dialog">Términos y condiciones de uso</button>
+      <div class="site-footer-brand">
+        <p>Sitio web desarrollado por <strong>Ironsystem</strong></p>
+        <a class="site-footer-logo-link" href="https://www.ironsystem.cl" target="_blank" rel="noopener noreferrer" aria-label="Visitar el sitio web de Ironsystem (se abre en una pestaña nueva)">
+          <span class="site-footer-logo-wrap">
+            <img class="site-footer-logo" src="/logoiron.png" alt="Logotipo de Ironsystem" width="88" height="88" loading="lazy" />
+            <span class="site-footer-logo-glint" aria-hidden="true"></span>
+          </span>
+        </a>
+      </div>
+      <a class="whatsapp-button site-footer-whatsapp" href="https://wa.me/56988948883" target="_blank" rel="noopener noreferrer" aria-label="Contáctanos por WhatsApp al +56 9 8894 8883">
+        <svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.9 9.9 0 0 0-8.5 15l-1 4 4.1-1.1A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.4.6.6-2.3-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.6-.7s-.4-.1-.5.1-.6.7-.7.8-.3.1-.5 0a6.5 6.5 0 0 1-1.9-1.2 7 7 0 0 1-1.3-1.6c-.1-.2 0-.3.1-.4l.4-.5.2-.3c.1-.1 0-.3 0-.4s-.5-1.3-.7-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3s-.8.8-.8 1.9.8 2.2.9 2.4a9 9 0 0 0 3.4 3.6c.5.2.9.4 1.2.5.5.2 1 .2 1.4.1.4-.1 1.4-.6 1.6-1.1s.2-1 .2-1.1-.2-.2-.4-.3Z"/></svg>
+        <span>Contáctanos aquí</span>
+      </a>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

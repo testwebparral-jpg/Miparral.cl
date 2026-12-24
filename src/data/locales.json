@@ -1,0 +1,136 @@
+[
+  {
+    "id": "cafe-luna",
+    "name": "Café Luna",
+    "categoryId": "comida",
+    "category": "CAFETERÍA · BRUNCH",
+    "description": "Un rincón tranquilo para disfrutar café de especialidad, brunch de temporada y algo dulce hecho en casa.",
+    "address": "Ubicación de muestra, Parral, Región del Maule",
+    "phone": "56987654321",
+    "whatsappMessage": "¡Hola! Vi Café Luna en Ciudad y quiero conocer más.",
+    "coordinates": [-71.82224, -36.14151216020107],
+    "rating": 4.9,
+    "reviewCount": 128,
+    "color": "#e9a75e",
+    "promotions": [
+      "Café de especialidad + croissant recién horneado",
+      "Brunch para dos con 15% de descuento los domingos",
+      "Tu primer filtrado va por la casa"
+    ],
+    "photos": [
+      "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=85",
+      "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=80"
+    ],
+    "socials": {
+      "instagram": "https://instagram.com/",
+      "facebook": "https://facebook.com/"
+    }
+  },
+  {
+    "id": "norte-estudio",
+    "name": "Norte Estudio",
+    "categoryId": "moda",
+    "category": "MODA · DISEÑO LOCAL",
+    "description": "Prendas atemporales y accesorios creados en Chile. Diseño consciente, producción a pequeña escala y mucha personalidad.",
+    "address": "Ubicación de muestra, Parral, Región del Maule",
+    "phone": "56981234567",
+    "whatsappMessage": "¡Hola! Vi Norte Estudio en Ciudad y quiero conocer más.",
+    "coordinates": [-71.8217, -36.1409],
+    "rating": 4.8,
+    "reviewCount": 86,
+    "color": "#c77c82",
+    "promotions": [
+      "20% de descuento en tu primera compra",
+      "Nueva colección de autor: conoce las piezas favoritas"
+    ],
+    "photos": [
+      "https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1000&q=85",
+      "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=700&q=80"
+    ],
+    "socials": {
+      "instagram": "https://instagram.com/",
+      "facebook": "https://facebook.com/"
+    }
+  },
+  {
+    "id": "mesa-verde",
+    "name": "Mesa Verde",
+    "categoryId": "comida",
+    "category": "RESTAURANTE · COCINA DE ESTACIÓN",
+    "description": "Cocina honesta con ingredientes de temporada, productores cercanos y una mesa siempre lista para compartir.",
+    "address": "Ubicación de muestra, Parral, Región del Maule",
+    "phone": "56982345678",
+    "whatsappMessage": "¡Hola! Vi Mesa Verde en Ciudad y quiero reservar.",
+    "coordinates": [-71.823, -36.1419],
+    "rating": 4.7,
+    "reviewCount": 204,
+    "color": "#86a982",
+    "promotions": [
+      "Menú de temporada con bebida de la casa",
+      "Reserva para dos y comparte nuestro postre del día"
+    ],
+    "photos": [
+      "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=85",
+      "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80"
+    ],
+    "socials": {
+      "instagram": "https://instagram.com/",
+      "facebook": "https://facebook.com/"
+    }
+  },
+  {
+    "id": "botica-barrio",
+    "name": "Botica del Barrio",
+    "categoryId": "bienestar",
+    "category": "FARMACIA · BIENESTAR",
+    "description": "Atención cercana y asesoría para tu bienestar cotidiano. Un equipo de barrio dispuesto a ayudarte.",
+    "address": "Ubicación de muestra, Parral, Región del Maule",
+    "phone": "56983456789",
+    "whatsappMessage": "¡Hola! Vi Botica del Barrio en Ciudad y tengo una consulta.",
+    "coordinates": [-71.8209, -36.1422],
+    "rating": 4.8,
+    "reviewCount": 73,
+    "color": "#7ca9a2",
+    "promotions": [
+      "Asesoría gratuita en cuidado de la piel",
+      "Consulta por disponibilidad y despacho en tu barrio"
+    ],
+    "photos": [
+      "https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?auto=format&fit=crop&w=1000&q=85",
+      "https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=700&q=80"
+    ],
+    "socials": {
+      "instagram": "https://instagram.com/"
+    }
+  },
+  {
+    "id": "flor-de-sal",
+    "name": "Flor de Sal",
+    "categoryId": "panaderia",
+    "category": "PANADERÍA · PASTELERÍA",
+    "description": "Pan de masa madre, bollería de temporada y dulces preparados cada mañana con ingredientes locales.",
+    "address": "Ubicación de muestra, Parral, Región del Maule",
+    "phone": "56984567890",
+    "whatsappMessage": "¡Hola! Vi Flor de Sal en Ciudad y quiero hacer un pedido.",
+    "coordinates": [-71.8228, -36.1404],
+    "rating": 4.9,
+    "reviewCount": 156,
+    "color": "#d9b66f",
+    "promotions": [
+      "Llévate 2 medialunas y la tercera va por la casa",
+      "Pan de masa madre recién salido del horno"
+    ],
+    "photos": [
+      "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=85",
+      "https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80"
+    ],
+    "socials": {
+      "instagram": "https://instagram.com/"
+    }
+  }
+]
